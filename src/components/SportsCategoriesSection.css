@@ -1,0 +1,45 @@
+.sports-categories {
+  width: 100%;
+  max-width: 1280px;
+  margin: 35px auto 0;
+  padding: 0 76px 0 86px;
+}
+
+.sports-categories__heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 27px;
+  color: var(--accent-color);
+}
+
+.sports-categories__grid {
+  margin-top: 25px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1279px) {
+  .sports-categories {
+    margin-top: 48px;
+    padding: 0 24px;
+  }
+
+  .sports-categories__grid {
+    padding: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .sports-categories__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .sports-categories__grid {
+    grid-template-columns: 1fr;
+  }
+}

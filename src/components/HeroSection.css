@@ -1,0 +1,242 @@
+.hero {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 122px 38px 0 86px;
+}
+
+.hero__content {
+  width: 554px;
+  flex-shrink: 0;
+}
+
+.hero__badges {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  flex-wrap: wrap;
+}
+
+.hero__title {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__title-primary {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 49px;
+  line-height: 59px;
+  color: var(--text-heading);
+}
+
+.hero__title-accent {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 51px;
+  line-height: 62px;
+  color: var(--accent-color);
+}
+
+.hero__subtitle {
+  margin-top: 23px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 39px;
+  color: var(--text-heading);
+}
+
+.hero__description {
+  margin-top: 23px;
+  margin-left: 2px;
+  width: 480px;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 21px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+.hero__actions {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: normal;
+  white-space: pre-wrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hero__btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.hero__btn--primary {
+  width: 230px;
+  background-color: var(--accent-color);
+  color: var(--dark-primary-color);
+}
+
+.hero__btn--secondary {
+  width: 210px;
+  background-color: var(--surface-elevated);
+  color: var(--text-heading);
+}
+
+.hero__graphics {
+  position: relative;
+  width: 602px;
+  height: 374.5px;
+  margin-top: 53px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.hero__graphic {
+  position: absolute;
+}
+
+.hero__graphic--badminton {
+  left: 154.37px;
+  top: 0;
+  width: 281.1px;
+  height: 363.42px;
+}
+
+.hero__graphic--cricket {
+  left: 0;
+  top: 75.23px;
+  width: 284.89px;
+  height: 284.89px;
+}
+
+.hero__graphic--soccer {
+  left: 292.89px;
+  top: 88.61px;
+  width: 309.11px;
+  height: 285.88px;
+}
+
+.hero__graphic-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero__graphic-img--flipped {
+  transform: rotate(180deg) scaleY(-1);
+}
+
+@media (max-width: 1279px) {
+  .hero {
+    padding: 72px 24px 0;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hero__content {
+    width: auto;
+    flex: 1 1 460px;
+  }
+
+  .hero__title-primary {
+    font-size: clamp(34px, 4.2vw, 49px);
+    line-height: 1.2;
+  }
+
+  .hero__title-accent {
+    font-size: clamp(36px, 4.4vw, 51px);
+    line-height: 1.22;
+  }
+
+  .hero__subtitle {
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.22;
+  }
+
+  .hero__graphics {
+    width: 480px;
+    height: 299px;
+    margin-top: 24px;
+  }
+
+  .hero__graphic--badminton {
+    left: 25.64%;
+    top: 0;
+    width: 46.69%;
+    height: 97.04%;
+  }
+
+  .hero__graphic--cricket {
+    left: 0;
+    top: 20.09%;
+    width: 47.32%;
+    height: 76.07%;
+  }
+
+  .hero__graphic--soccer {
+    left: 48.65%;
+    top: 23.66%;
+    width: 51.35%;
+    height: 76.34%;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 48px 24px 0;
+    gap: 40px;
+  }
+
+  .hero__content {
+    width: 100%;
+    flex: none;
+  }
+
+  .hero__graphics {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    aspect-ratio: 602 / 374.5;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__badges {
+    gap: 12px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__btn--primary,
+  .hero__btn--secondary {
+    width: 100%;
+  }
+}

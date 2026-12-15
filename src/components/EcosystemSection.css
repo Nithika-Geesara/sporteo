@@ -1,0 +1,45 @@
+.ecosystem {
+  width: 100%;
+  max-width: 1280px;
+  margin: 160px auto 0;
+  padding: 0 76px 0 86px;
+}
+
+.ecosystem__heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 27px;
+  color: var(--accent-color);
+}
+
+.ecosystem__grid {
+  margin-top: 32px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1279px) {
+  .ecosystem {
+    margin-top: 96px;
+    padding: 0 24px;
+  }
+
+  .ecosystem__grid {
+    padding: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ecosystem__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .ecosystem__grid {
+    grid-template-columns: 1fr;
+  }
+}
