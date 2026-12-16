@@ -6,6 +6,7 @@ import type { ApprovalRequest, KpiStat, VenueItem } from '../../types/venue-dash
 import { SearchIcon } from './icons';
 import { KpiCardsRow } from './KpiCardsRow';
 import { VenueApprovalSection } from './VenueApprovalSection';
+import { useVenueNav } from './VenueDashboardShell';
 import { VenuesSection } from './VenuesSection';
 
 function formatTwoDigits(value: number): string {
@@ -13,6 +14,7 @@ function formatTwoDigits(value: number): string {
 }
 
 export function VenueDashboardClient() {
+  const { activeSection, setActiveSection } = useVenueNav();
   const [searchQuery, setSearchQuery] = useState('');
   const [approvals, setApprovals] = useState<ApprovalRequest[]>(
     INITIAL_VENUE_DASHBOARD_DATA.approvals,
@@ -126,47 +128,60 @@ export function VenueDashboardClient() {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Header card matching screenshot */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#1E293B] bg-[#121A2B] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-[19px] font-semibold tracking-tight text-white">
-          Venue owner&apos;s Dashboard
-        </h1>
+    <div className="sporteo-dashboard-stack">
+      <div className="sporteo-header-card">
+        <h1 className="sporteo-header-title">Venue owner&apos;s Dashboard</h1>
 
-        <div className="relative w-full sm:w-[300px]">
+        <div className="sporteo-search-wrap">
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search resources, members, bookings..."
             aria-label="Search resources, members, bookings"
-            className="w-full rounded-full border border-[#243044] bg-[#0B0F19] py-2 pr-9 pl-4 text-xs text-slate-200 placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
+            className="sporteo-search-input"
           />
-          <SearchIcon className="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <SearchIcon className="sporteo-search-icon" />
         </div>
       </div>
 
-      {/* KPI Row */}
-      <KpiCardsRow stats={kpiStats} />
+      {activeSection !== 'Dashboard' ? (
+        <section className="sporteo-panel">
+          <div className="sporteo-panel-header">
+            <h2 className="sporteo-panel-title">{activeSection}</h2>
+            <button
+              type="button"
+              onClick={() => setActiveSection('Dashboard')}
+              className="sporteo-btn-viewall"
+            >
+              Back to Dashboard
+            </button>
+          </div>
+          <div className="sporteo-empty-box">
+            <p className="sporteo-empty-title">{activeSection} view</p>
+            <p className="sporteo-empty-sub">
+              Ready for the next step. Return to Dashboard to view the main screen.
+            </p>
+          </div>
+        </section>
+      ) : (
+        <>
+          <KpiCardsRow stats={kpiStats} />
 
-      {/* Venue Approval Section */}
-      <VenueApprovalSection
-        approvals={filteredApprovals}
-        selectedId={selectedApprovalId}
-        onSelect={setSelectedApprovalId}
-        onApprove={handleApprove}
-        onReject={handleReject}
-      />
+          <VenueApprovalSection
+            approvals={filteredApprovals}
+            selectedId={selectedApprovalId}
+            onSelect={setSelectedApprovalId}
+            onApprove={handleApprove}
+            onReject={handleReject}
+          />
 
-      {/* Venues Section */}
-      <VenuesSection venues={filteredVenues} onAddVenue={handleAddVenue} />
+          <VenuesSection venues={filteredVenues} onAddVenue={handleAddVenue} />
+        </>
+      )}
 
-      {/* Action feedback toast */}
       {toastMessage && (
-        <div
-          role="status"
-          className="fixed right-5 bottom-5 z-50 rounded-xl border border-[#10B981]/40 bg-[#111E2B] px-4 py-3 text-xs font-medium text-emerald-300 shadow-xl"
-        >
+        <div role="status" className="sporteo-toast">
           {toastMessage}
         </div>
       )}

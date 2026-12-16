@@ -53,66 +53,57 @@ export function VenuesSection({ venues, onAddVenue }: VenuesSectionProps) {
 
   return (
     <>
-      <section
-        aria-label="Venues"
-        className="rounded-2xl border border-[#1E293B] bg-[#121A2B] p-6"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-[17px] font-semibold tracking-tight text-white">Venues</h2>
+      <section aria-label="Venues" className="sporteo-panel">
+        <div className="sporteo-panel-header">
+          <h2 className="sporteo-panel-title">Venues</h2>
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="rounded-md bg-[#10B981] px-5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#059669]"
+            className="sporteo-btn-add"
           >
             Add
           </button>
         </div>
 
         {venues.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#243044] bg-[#151F31] py-10 text-center">
-            <p className="text-sm font-medium text-slate-300">No matching venues found</p>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="sporteo-empty-box">
+            <p className="sporteo-empty-title">No matching venues found</p>
+            <p className="sporteo-empty-sub">
               Try adjusting your search query or add a new venue.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="sporteo-venues-grid">
             {venues.map((venue) => (
-              <article
-                key={venue.id}
-                className="rounded-xl border border-[#233046] bg-[#161F30] p-3.5 transition-colors hover:border-[#334155]"
-              >
-                <div className="mb-3 h-28 w-full overflow-hidden rounded-lg bg-[#0B1220]">
+              <article key={venue.id} className="sporteo-venue-card">
+                <div className="sporteo-venue-thumb">
                   <img
                     src={venue.imageUrl}
                     alt={venue.name}
                     onError={(e) => {
                       e.currentTarget.src = DEFAULT_FALLBACK_SVG;
                     }}
-                    className="h-full w-full object-cover"
                   />
                 </div>
 
-                <h3 className="truncate text-sm font-semibold text-white">{venue.name}</h3>
+                <h3 className="sporteo-venue-title">{venue.name}</h3>
 
-                <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
-                  <MapPinIcon className="h-3 w-3 shrink-0 text-slate-400" />
-                  <span className="truncate">{venue.location}</span>
+                <div className="sporteo-venue-location">
+                  <MapPinIcon className="sporteo-location-icon" />
+                  <span className="sporteo-meta-text">{venue.location}</span>
                 </div>
 
-                <div className="mt-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2B394F] bg-[#111827]/80 px-3 py-1 text-xs font-medium text-slate-200">
-                    <SportUserIcon className="h-3.5 w-3.5 text-slate-300" />
-                    <span>{venue.sport}</span>
-                  </span>
+                <div className="sporteo-sport-pill">
+                  <SportUserIcon className="sporteo-icon-sm" />
+                  <span>{venue.sport}</span>
                 </div>
 
-                <div className="mt-2.5 flex items-center gap-1.5 text-xs">
-                  <StarIcon className="h-3.5 w-3.5 text-[#F59E0B]" />
-                  <span className="font-semibold text-white">
-                    {venue.rating.toFixed(1)}
+                <div className="sporteo-rating-row">
+                  <StarIcon className="sporteo-star-icon" />
+                  <span className="sporteo-rating-score">{venue.rating.toFixed(1)}</span>
+                  <span className="sporteo-rating-reviews">
+                    ({venue.reviewCount} reviews)
                   </span>
-                  <span className="text-slate-400">({venue.reviewCount} reviews)</span>
                 </div>
               </article>
             ))}
@@ -120,66 +111,59 @@ export function VenuesSection({ venues, onAddVenue }: VenuesSectionProps) {
         )}
       </section>
 
-      {/* Add Venue Modal */}
       {isAddModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="sporteo-modal-overlay"
           role="dialog"
           aria-modal="true"
           aria-labelledby="add-venue-title"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#243044] bg-[#121A2B] p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#1E293B] pb-4">
-              <h3 id="add-venue-title" className="text-base font-semibold text-white">
+          <div className="sporteo-modal sporteo-modal--sm">
+            <div className="sporteo-modal-header">
+              <h3 id="add-venue-title" className="sporteo-modal-title">
                 Add New Venue
               </h3>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-[#1E293B] hover:text-white"
+                className="sporteo-close-btn sporteo-close-btn--always"
                 aria-label="Close add venue modal"
               >
-                <CloseIcon className="h-5 w-5" />
+                <CloseIcon className="sporteo-icon-md" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+            <form onSubmit={handleSubmit} className="sporteo-form">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Venue Name
-                </label>
+                <label className="sporteo-field-label">Venue Name</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Futsal Arena B"
-                  className="w-full rounded-lg border border-[#243044] bg-[#0B0F19] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
+                  className="sporteo-input"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Location
-                </label>
+                <label className="sporteo-field-label">Location</label>
                 <input
                   type="text"
                   required
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Kandy, Sri Lanka"
-                  className="w-full rounded-lg border border-[#243044] bg-[#0B0F19] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
+                  className="sporteo-input"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Sport Category
-                </label>
+                <label className="sporteo-field-label">Sport Category</label>
                 <select
                   value={sport}
                   onChange={(e) => setSport(e.target.value)}
-                  className="w-full rounded-lg border border-[#243044] bg-[#0B0F19] px-3 py-2 text-sm text-white focus:border-[#10B981] focus:outline-none"
+                  className="sporteo-input"
                 >
                   <option value="Badminton">Badminton</option>
                   <option value="Cricket">Cricket</option>
@@ -190,30 +174,25 @@ export function VenuesSection({ venues, onAddVenue }: VenuesSectionProps) {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Cover Image URL (optional)
-                </label>
+                <label className="sporteo-field-label">Cover Image URL (optional)</label>
                 <input
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://..."
-                  className="w-full rounded-lg border border-[#243044] bg-[#0B0F19] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
+                  className="sporteo-input"
                 />
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-2">
+              <div className="sporteo-form-actions">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="rounded-lg border border-[#243044] px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1B2538]"
+                  className="sporteo-btn-cancel"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-white hover:bg-[#059669]"
-                >
+                <button type="submit" className="sporteo-btn-add">
                   Save Venue
                 </button>
               </div>
