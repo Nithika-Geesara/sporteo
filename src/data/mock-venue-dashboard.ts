@@ -1,0 +1,96 @@
+import type { VenueDashboardData } from '../types/venue-dashboard';
+
+export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
+  activeFacilitiesCount: 3,
+  todaysBookingsCount: 28,
+  ongoingMaintenanceCount: 2,
+  netRevenueLkrThousands: 342,
+  approvals: [
+    {
+      id: 'apr-1',
+      requesterName: 'K. Jayasuriya',
+      initials: 'KJ',
+      venueName: 'Badminton Court A',
+      dateLabel: '26 Oct 2026',
+      timeRange: '15.00 - 17.00',
+      status: 'pending',
+    },
+    {
+      id: 'apr-2',
+      requesterName: 'K. Jayasuriya',
+      initials: 'KJ',
+      venueName: 'Badminton Court A',
+      dateLabel: '26 Oct 2026',
+      timeRange: '15.00 - 17.00',
+      status: 'pending',
+    },
+    {
+      id: 'apr-3',
+      requesterName: 'K. Jayasuriya',
+      initials: 'KJ',
+      venueName: 'Badminton Court A',
+      dateLabel: '26 Oct 2026',
+      timeRange: '15.00 - 17.00',
+      status: 'pending',
+    },
+    {
+      id: 'apr-4',
+      requesterName: 'K. Jayasuriya',
+      initials: 'KJ',
+      venueName: 'Badminton Court A',
+      dateLabel: '26 Oct 2026',
+      timeRange: '15.00 - 17.00',
+      status: 'pending',
+    },
+    {
+      id: 'apr-5',
+      requesterName: 'N. Perera',
+      initials: 'NP',
+      venueName: 'Indoor Ground A',
+      dateLabel: '27 Oct 2026',
+      timeRange: '17.00 - 19.00',
+      status: 'pending',
+    },
+    {
+      id: 'apr-6',
+      requesterName: 'S. Fernando',
+      initials: 'SF',
+      venueName: 'Swimming pool A',
+      dateLabel: '27 Oct 2026',
+      timeRange: '08.00 - 10.00',
+      status: 'pending',
+    },
+  ],
+  venues: [
+    {
+      id: 'venue-1',
+      name: 'Badminton Court A',
+      location: 'Colombo, Sri Lanka',
+      sport: 'Badminton',
+      rating: 4.8,
+      reviewCount: 124,
+      imageUrl:
+        'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'venue-2',
+      name: 'Indoor Ground A',
+      location: 'Moratuwa, Sri Lanka',
+      sport: 'Cricket',
+      rating: 4.8,
+      reviewCount: 124,
+      imageUrl:
+        'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'venue-3',
+      name: 'Swimming pool A',
+      location: 'Gampaha, Sri Lanka',
+      sport: 'Swimming',
+      rating: 4.8,
+      reviewCount: 124,
+      imageUrl:
+        'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80',
+    },
+  ],
+};
