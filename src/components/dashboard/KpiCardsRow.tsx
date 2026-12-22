@@ -1,4 +1,3 @@
-import React from 'react';
 import type { KpiStat } from '../../types/venue-dashboard';
 
 interface KpiCardsRowProps {

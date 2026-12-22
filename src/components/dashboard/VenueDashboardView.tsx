@@ -1,20 +1,29 @@
-'use client';
-
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { INITIAL_VENUE_DASHBOARD_DATA } from '../../data/mock-venue-dashboard';
-import type { ApprovalRequest, KpiStat, VenueItem } from '../../types/venue-dashboard';
+import type {
+  ApprovalRequest,
+  KpiStat,
+  SidebarSection,
+  VenueItem,
+} from '../../types/venue-dashboard';
 import { SearchIcon } from './icons';
 import { KpiCardsRow } from './KpiCardsRow';
 import { VenueApprovalSection } from './VenueApprovalSection';
-import { useVenueNav } from './VenueDashboardShell';
 import { VenuesSection } from './VenuesSection';
 
 function formatTwoDigits(value: number): string {
   return value < 10 ? `0${value}` : String(value);
 }
 
-export function VenueDashboardClient() {
-  const { activeSection, setActiveSection } = useVenueNav();
+interface VenueDashboardViewProps {
+  activeSection: SidebarSection;
+  onSelectSection: (section: SidebarSection) => void;
+}
+
+export function VenueDashboardView({
+  activeSection,
+  onSelectSection,
+}: VenueDashboardViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [approvals, setApprovals] = useState<ApprovalRequest[]>(
     INITIAL_VENUE_DASHBOARD_DATA.approvals,
@@ -151,7 +160,7 @@ export function VenueDashboardClient() {
             <h2 className="sporteo-panel-title">{activeSection}</h2>
             <button
               type="button"
-              onClick={() => setActiveSection('Dashboard')}
+              onClick={() => onSelectSection('Dashboard')}
               className="sporteo-btn-viewall"
             >
               Back to Dashboard
@@ -176,7 +185,11 @@ export function VenueDashboardClient() {
             onReject={handleReject}
           />
 
-          <VenuesSection venues={filteredVenues} onAddVenue={handleAddVenue} />
+          <VenuesSection
+            venues={filteredVenues}
+            onAddVenue={handleAddVenue}
+            onOpenVenueProfile={() => onSelectSection('Venue Profiles')}
+          />
         </>
       )}
 

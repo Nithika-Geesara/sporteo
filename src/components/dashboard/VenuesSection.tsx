@@ -1,12 +1,12 @@
-'use client';
-
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import type { VenueItem } from '../../types/venue-dashboard';
 import { CloseIcon, MapPinIcon, SportUserIcon, StarIcon } from './icons';
 
 interface VenuesSectionProps {
   venues: VenueItem[];
   onAddVenue: (venue: Omit<VenueItem, 'id' | 'rating' | 'reviewCount'>) => void;
+  onOpenVenueProfile: () => void;
 }
 
 const DEFAULT_FALLBACK_SVG =
@@ -26,14 +26,18 @@ const DEFAULT_FALLBACK_SVG =
     </svg>`,
   );
 
-export function VenuesSection({ venues, onAddVenue }: VenuesSectionProps) {
+export function VenuesSection({
+  venues,
+  onAddVenue,
+  onOpenVenueProfile,
+}: VenuesSectionProps) {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
   const [sport, setSport] = useState('Badminton');
   const [imageUrl, setImageUrl] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !location.trim()) return;
 
@@ -75,7 +79,11 @@ export function VenuesSection({ venues, onAddVenue }: VenuesSectionProps) {
         ) : (
           <div className="sporteo-venues-grid">
             {venues.map((venue) => (
-              <article key={venue.id} className="sporteo-venue-card">
+              <article
+                key={venue.id}
+                onClick={onOpenVenueProfile}
+                className="sporteo-venue-card"
+              >
                 <div className="sporteo-venue-thumb">
                   <img
                     src={venue.imageUrl}

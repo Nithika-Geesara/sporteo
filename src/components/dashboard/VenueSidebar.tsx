@@ -1,19 +1,6 @@
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
+import { SIDEBAR_SECTIONS } from '../../types/venue-dashboard';
+import type { SidebarSection } from '../../types/venue-dashboard';
 import { CloseIcon, SporteoLogoIcon } from './icons';
-
-export const SIDEBAR_SECTIONS = [
-  'Dashboard',
-  'Venue Profiles',
-  'Booking calendar',
-  'Maintenance',
-  'Revenue & Payouts',
-  'Profile & Verification',
-] as const;
-
-export type SidebarSection = (typeof SIDEBAR_SECTIONS)[number];
 
 interface VenueSidebarProps {
   activeSection: SidebarSection;
@@ -33,20 +20,21 @@ export function VenueSidebar({
       <div className="sporteo-sidebar-accent" />
 
       <div className="sporteo-brand">
-        <Link
-          href="/dashboard/venue"
+        <button
+          type="button"
           onClick={() => {
             onSelectSection('Dashboard');
             onCloseMobile?.();
           }}
           className="sporteo-brand-link"
+          style={{ background: 'transparent', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}
         >
           <div className="sporteo-brand-row">
             <SporteoLogoIcon className="sporteo-brand-logo" />
             <span className="sporteo-brand-name">SPORTEO</span>
           </div>
           <p className="sporteo-brand-sub">SPORTS OPERATIONS</p>
-        </Link>
+        </button>
 
         {isMobile && onCloseMobile && (
           <button

@@ -2,7 +2,7 @@ interface IconProps {
   className?: string;
 }
 
-export function SporteoLogoIcon({ className = 'h-6 w-6' }: IconProps) {
+export function SporteoLogoIcon({ className = 'sporteo-brand-logo' }: IconProps) {
   return (
     <svg
       viewBox="0 0 28 24"
@@ -13,7 +13,7 @@ export function SporteoLogoIcon({ className = 'h-6 w-6' }: IconProps) {
     >
       <path
         d="M9.5 3.5L16.5 12L9.5 20.5L2.5 12L9.5 3.5Z"
-        stroke="#2DD4BF"
+        stroke="#10B981"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -27,7 +27,7 @@ export function SporteoLogoIcon({ className = 'h-6 w-6' }: IconProps) {
   );
 }
 
-export function MapPinIcon({ className = 'h-4 w-4' }: IconProps) {
+export function MapPinIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -45,7 +45,7 @@ export function MapPinIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
-export function CalendarIcon({ className = 'h-4 w-4' }: IconProps) {
+export function CalendarIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -65,7 +65,7 @@ export function CalendarIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
-export function ClockIcon({ className = 'h-4 w-4' }: IconProps) {
+export function ClockIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -83,7 +83,7 @@ export function ClockIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
-export function StarIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
+export function StarIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -96,7 +96,24 @@ export function StarIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
   );
 }
 
-export function SportUserIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
+export function StarOutlineIcon({ className = 'sporteo-icon-sm' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5" />
+    </svg>
+  );
+}
+
+export function SportUserIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -114,7 +131,7 @@ export function SportUserIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
   );
 }
 
-export function SearchIcon({ className = 'h-4 w-4' }: IconProps) {
+export function SearchIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -132,7 +149,7 @@ export function SearchIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
-export function ArrowRightIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
+export function ArrowRightIcon({ className = 'sporteo-icon-sm' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -150,7 +167,7 @@ export function ArrowRightIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
   );
 }
 
-export function MenuIcon({ className = 'h-5 w-5' }: IconProps) {
+export function MenuIcon({ className = 'sporteo-icon-md' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -169,7 +186,7 @@ export function MenuIcon({ className = 'h-5 w-5' }: IconProps) {
   );
 }
 
-export function CloseIcon({ className = 'h-5 w-5' }: IconProps) {
+export function CloseIcon({ className = 'sporteo-icon-md' }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -183,6 +200,76 @@ export function CloseIcon({ className = 'h-5 w-5' }: IconProps) {
     >
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ className = 'sporteo-icon-sm' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className = 'sporteo-icon-sm' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className = 'sporteo-icon-sm' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ className = 'sporteo-icon-sm' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
     </svg>
   );
 }
