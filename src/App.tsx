@@ -1,65 +1,35 @@
-import { useEffect, useState } from 'react';
-import { EcosystemSection } from './components/EcosystemSection';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { Navbar } from './components/Navbar';
-import { SportsCategoriesSection } from './components/SportsCategoriesSection';
-import type { EcosystemRoleCard, SportCategoryItem } from './data/landing';
-import './App.css';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AppLayout } from './components/AppLayout';
+import { M1AccessRoutes } from './modules/m1-access/routes';
+import { M2CoachingRoutes } from './modules/m2-coaching/routes';
+import { M3VenuesRoutes } from './modules/m3-venues/routes';
+import { M4SearchRoutes } from './modules/m4-search/routes';
+import { M5PaymentsRoutes } from './modules/m5-payments/routes';
 
-export function App() {
-  const [notice, setNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), 3200);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
-
-  const handleCardAction = (card: EcosystemRoleCard) => {
-    setNotice(`${card.title}: ${card.ctaLabel}`);
-  };
-
-  const handleSelectSport = (category: SportCategoryItem) => {
-    setNotice(`Selected sport: ${category.name}`);
-  };
-
-  const handleExploreNearYou = () => {
-    const sportsEl = document.getElementById('sports');
-    sportsEl?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+function HomePage() {
   return (
-    <div className="landing-page">
-      <Navbar
-        onLoginClick={() => setNotice('Login flow selected')}
-        onRegisterClick={() => setNotice('Register flow selected')}
-      />
-      <main>
-        <HeroSection
-          onJoinClick={() => setNotice('Join Sporteo Now — Registration')}
-          onExploreClick={handleExploreNearYou}
-        />
-        <EcosystemSection onCardAction={handleCardAction} />
-        <SportsCategoriesSection onSelectSport={handleSelectSport} />
-      </main>
-      <Footer />
-
-      {notice && (
-        <div className="landing-notice" role="status" aria-live="polite">
-          <span>{notice}</span>
-          <button
-            type="button"
-            className="landing-notice__close"
-            aria-label="Dismiss notification"
-            onClick={() => setNotice(null)}
-          >
-            ×
-          </button>
-        </div>
-      )}
+    <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+      <h1 className="text-3xl font-extrabold text-[#0F3D5E]">Welcome to Sporteo</h1>
+      <p className="mt-2 text-slate-600">
+        Island-wide Sports Resource &amp; Hub Platform — select a module in the top bar to begin.
+      </p>
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/access/*" element={<M1AccessRoutes />} />
+          <Route path="/coaching/*" element={<M2CoachingRoutes />} />
+          <Route path="/venues/*" element={<M3VenuesRoutes />} />
+          <Route path="/discover/*" element={<M4SearchRoutes />} />
+          <Route path="/payments/*" element={<M5PaymentsRoutes />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
