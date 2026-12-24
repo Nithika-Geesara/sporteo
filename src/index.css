@@ -1,0 +1,32 @@
+/* src/index.css */
+@import "tailwindcss";
+
+@theme {
+  --color-dark-primary: #090D16;
+  --color-dark-secondary: #263246;
+  --color-light-primary: #F8FAFC;
+  --color-light-secondary: #E9EFF6;
+  --color-accent: #10B981;
+  --color-button-fill: #172234;
+  --color-surface-card: #111827;
+  --color-text-main: #F3F7FF;
+  --color-text-muted: #96A4BB;
+  --color-badge-cyan: #06B6D4;
+  --color-badge-red: #EF4444;
+
+  /*Figma font family */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dark-primary);
+  color: var(--color-text-main);
+}
