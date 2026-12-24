@@ -1,4 +1,81 @@
-import type { VenueDashboardData, VenueProfileData } from '../types/venue-dashboard';
+import type {
+  CalendarDay,
+  CalendarMonth,
+  CalendarSlotBooking,
+  CalendarSlotId,
+  CalendarWeek,
+  VenueDashboardData,
+  VenueProfileData,
+} from '../types/venue-dashboard';
+
+export function buildCalendarSlotKey(
+  month: CalendarMonth,
+  week: CalendarWeek,
+  day: CalendarDay,
+  slotId: CalendarSlotId,
+): string {
+  return `${month}:${week}:${day}:${slotId}`;
+}
+
+function createReservation(
+  month: CalendarMonth,
+  week: CalendarWeek,
+  day: CalendarDay,
+  slotId: CalendarSlotId,
+  venueName: string,
+  bookedBy: string,
+): CalendarSlotBooking {
+  return {
+    slotKey: buildCalendarSlotKey(month, week, day, slotId),
+    month,
+    week,
+    day,
+    slotId,
+    venueName,
+    bookedBy,
+    source: 'existing-reservation',
+  };
+}
+
+/**
+ * Initial calendar bookings for JAN Week 1 match the Booking Calendar mockup,
+ * plus sample reservations on subsequent weeks.
+ */
+export const INITIAL_CALENDAR_BOOKINGS: Record<string, CalendarSlotBooking> = (() => {
+  const entries: CalendarSlotBooking[] = [
+    // JAN Week 1 — exact layout from the Booking Calendar design
+    createReservation('JAN', 1, 'MON', '08:00-09:00', 'Badminton Court A', 'R. Silva'),
+    createReservation('JAN', 1, 'THU', '08:00-09:00', 'Badminton Court A', 'D. Bandara'),
+    createReservation('JAN', 1, 'SAT', '08:00-09:00', 'Swimming pool A', 'A. Wijesinghe'),
+    createReservation('JAN', 1, 'SUN', '08:00-09:00', 'Indoor Ground A', 'M. Senanayake'),
+
+    createReservation('JAN', 1, 'TUE', '09:30-10:30', 'Badminton Court A', 'P. Gunasekara'),
+    createReservation('JAN', 1, 'THU', '09:30-10:30', 'Indoor Ground A', 'C. Mendis'),
+    createReservation('JAN', 1, 'FRI', '09:30-10:30', 'Swimming pool A', 'T. Ranasinghe'),
+
+    createReservation('JAN', 1, 'WED', '11:00-12:00', 'Indoor Ground A', 'L. Rajapaksa'),
+    createReservation('JAN', 1, 'FRI', '11:00-12:00', 'Badminton Court A', 'H. Wickramasinghe'),
+    createReservation('JAN', 1, 'SAT', '11:00-12:00', 'Swimming pool A', 'S. Jayawardena'),
+
+    createReservation('JAN', 1, 'TUE', '12:30-13:30', 'Badminton Court A', 'K. Dissanayake'),
+    createReservation('JAN', 1, 'THU', '12:30-13:30', 'Indoor Ground A', 'V. Samarasinghe'),
+    createReservation('JAN', 1, 'FRI', '12:30-13:30', 'Badminton Court A', 'N. Karunaratne'),
+
+    createReservation('JAN', 1, 'TUE', '14:00-15:00', 'Swimming pool A', 'G. Pathirana'),
+
+    createReservation('JAN', 1, 'MON', '15:30-16:30', 'Badminton Court A', 'U. De Silva'),
+    createReservation('JAN', 1, 'WED', '15:30-16:30', 'Indoor Ground A', 'B. Herath'),
+    createReservation('JAN', 1, 'THU', '15:30-16:30', 'Badminton Court A', 'E. Peiris'),
+    createReservation('JAN', 1, 'SUN', '15:30-16:30', 'Swimming pool A', 'F. Rodrigo'),
+
+    // Sample reservations for JAN Week 2
+    createReservation('JAN', 2, 'MON', '09:30-10:30', 'Badminton Court A', 'R. Silva'),
+    createReservation('JAN', 2, 'WED', '14:00-15:00', 'Indoor Ground A', 'M. Senanayake'),
+    createReservation('JAN', 2, 'SAT', '08:00-09:00', 'Swimming pool A', 'A. Wijesinghe'),
+  ];
+
+  return Object.fromEntries(entries.map((entry) => [entry.slotKey, entry]));
+})();
 
 export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
   activeFacilitiesCount: 3,
@@ -11,8 +88,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'K. Jayasuriya',
       initials: 'KJ',
       venueName: 'Badminton Court A',
-      dateLabel: '26 Oct 2026',
-      timeRange: '15.00 - 17.00',
+      dateLabel: 'JAN • Week 1 (TUE)',
+      timeRange: '8.00 -9.00',
+      month: 'JAN',
+      week: 1,
+      day: 'TUE',
+      slotId: '08:00-09:00',
       status: 'pending',
     },
     {
@@ -20,8 +101,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'K. Jayasuriya',
       initials: 'KJ',
       venueName: 'Badminton Court A',
-      dateLabel: '26 Oct 2026',
-      timeRange: '15.00 - 17.00',
+      dateLabel: 'JAN • Week 1 (WED)',
+      timeRange: '9.30-10.30',
+      month: 'JAN',
+      week: 1,
+      day: 'WED',
+      slotId: '09:30-10:30',
       status: 'pending',
     },
     {
@@ -29,8 +114,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'K. Jayasuriya',
       initials: 'KJ',
       venueName: 'Badminton Court A',
-      dateLabel: '26 Oct 2026',
-      timeRange: '15.00 - 17.00',
+      dateLabel: 'JAN • Week 1 (THU)',
+      timeRange: '11.00-12.00',
+      month: 'JAN',
+      week: 1,
+      day: 'THU',
+      slotId: '11:00-12:00',
       status: 'pending',
     },
     {
@@ -38,8 +127,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'K. Jayasuriya',
       initials: 'KJ',
       venueName: 'Badminton Court A',
-      dateLabel: '26 Oct 2026',
-      timeRange: '15.00 - 17.00',
+      dateLabel: 'JAN • Week 1 (FRI)',
+      timeRange: '14.00 -15.00',
+      month: 'JAN',
+      week: 1,
+      day: 'FRI',
+      slotId: '14:00-15:00',
       status: 'pending',
     },
     {
@@ -47,8 +140,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'N. Perera',
       initials: 'NP',
       venueName: 'Indoor Ground A',
-      dateLabel: '27 Oct 2026',
-      timeRange: '17.00 - 19.00',
+      dateLabel: 'JAN • Week 1 (MON)',
+      timeRange: '11.00-12.00',
+      month: 'JAN',
+      week: 1,
+      day: 'MON',
+      slotId: '11:00-12:00',
       status: 'pending',
     },
     {
@@ -56,8 +153,12 @@ export const INITIAL_VENUE_DASHBOARD_DATA: VenueDashboardData = {
       requesterName: 'S. Fernando',
       initials: 'SF',
       venueName: 'Swimming pool A',
-      dateLabel: '27 Oct 2026',
-      timeRange: '08.00 - 10.00',
+      dateLabel: 'JAN • Week 1 (SAT)',
+      timeRange: '15.30 -16.30',
+      month: 'JAN',
+      week: 1,
+      day: 'SAT',
+      slotId: '15:30-16:30',
       status: 'pending',
     },
   ],

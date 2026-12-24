@@ -1,7 +1,7 @@
 export const SIDEBAR_SECTIONS = [
   'Dashboard',
   'Venue Profiles',
-  'Booking calendar',
+  'Booking Calendar',
   'Maintenance',
   'Revenue & Payouts',
   'Profile & Verification',
@@ -10,6 +10,52 @@ export const SIDEBAR_SECTIONS = [
 export type SidebarSection = (typeof SIDEBAR_SECTIONS)[number];
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export const CALENDAR_MONTHS = [
+  'JAN',
+  'FEB',
+  'MAR',
+  'APR',
+  'MAY',
+  'JUN',
+  'JUL',
+  'AUG',
+  'SEP',
+  'OCT',
+  'NOV',
+  'DEC',
+] as const;
+
+export type CalendarMonth = (typeof CALENDAR_MONTHS)[number];
+
+export const CALENDAR_WEEKS = [1, 2, 3, 4, 5] as const;
+export type CalendarWeek = (typeof CALENDAR_WEEKS)[number];
+
+export const CALENDAR_DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
+export type CalendarDay = (typeof CALENDAR_DAYS)[number];
+
+export const CALENDAR_TIME_SLOTS = [
+  { id: '08:00-09:00', label: '8.00 -9.00' },
+  { id: '09:30-10:30', label: '9.30-10.30' },
+  { id: '11:00-12:00', label: '11.00-12.00' },
+  { id: '12:30-13:30', label: '12.30 -13.30' },
+  { id: '14:00-15:00', label: '14.00 -15.00' },
+  { id: '15:30-16:30', label: '15.30 -16.30' },
+] as const;
+
+export type CalendarSlotId = (typeof CALENDAR_TIME_SLOTS)[number]['id'];
+
+export interface CalendarSlotBooking {
+  slotKey: string;
+  month: CalendarMonth;
+  week: CalendarWeek;
+  day: CalendarDay;
+  slotId: CalendarSlotId;
+  venueName: string;
+  bookedBy: string;
+  source: 'approved-request' | 'existing-reservation' | 'manual-block';
+  approvalId?: string;
+}
 
 export interface KpiStat {
   id: 'active-facilities' | 'todays-bookings' | 'ongoing-maintenance' | 'net-revenue';
@@ -25,6 +71,10 @@ export interface ApprovalRequest {
   venueName: string;
   dateLabel: string;
   timeRange: string;
+  month: CalendarMonth;
+  week: CalendarWeek;
+  day: CalendarDay;
+  slotId: CalendarSlotId;
   status: ApprovalStatus;
 }
 

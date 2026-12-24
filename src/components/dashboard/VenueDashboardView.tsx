@@ -18,29 +18,29 @@ function formatTwoDigits(value: number): string {
 interface VenueDashboardViewProps {
   activeSection: SidebarSection;
   onSelectSection: (section: SidebarSection) => void;
+  approvals: ApprovalRequest[];
+  venues: VenueItem[];
+  todaysBookings: number;
+  selectedApprovalId: string;
+  onSelectApproval: (id: string) => void;
+  onApproveBooking: (id: string) => void;
+  onRejectBooking: (id: string) => void;
+  onAddVenue: (venue: Omit<VenueItem, 'id' | 'rating' | 'reviewCount'>) => void;
 }
 
 export function VenueDashboardView({
   activeSection,
   onSelectSection,
+  approvals,
+  venues,
+  todaysBookings,
+  selectedApprovalId,
+  onSelectApproval,
+  onApproveBooking,
+  onRejectBooking,
+  onAddVenue,
 }: VenueDashboardViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [approvals, setApprovals] = useState<ApprovalRequest[]>(
-    INITIAL_VENUE_DASHBOARD_DATA.approvals,
-  );
-  const [venues, setVenues] = useState<VenueItem[]>(INITIAL_VENUE_DASHBOARD_DATA.venues);
-  const [selectedApprovalId, setSelectedApprovalId] = useState<string>('apr-4');
-  const [todaysBookings, setTodaysBookings] = useState<number>(
-    INITIAL_VENUE_DASHBOARD_DATA.todaysBookingsCount,
-  );
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const showToast = (message: string) => {
-    setToastMessage(message);
-    window.setTimeout(() => {
-      setToastMessage((prev) => (prev === message ? null : prev));
-    }, 3000);
-  };
 
   const kpiStats: KpiStat[] = useMemo(
     () => [
@@ -94,48 +94,6 @@ export function VenueDashboardView({
     );
   }, [venues, normalizedQuery]);
 
-  const selectNextPending = (updatedList: ApprovalRequest[], currentId: string) => {
-    if (selectedApprovalId !== currentId) return;
-    const nextPending = updatedList.find((item) => item.status === 'pending');
-    setSelectedApprovalId(nextPending ? nextPending.id : '');
-  };
-
-  const handleApprove = (id: string) => {
-    const target = approvals.find((item) => item.id === id);
-    const updated = approvals.map((item) =>
-      item.id === id ? { ...item, status: 'approved' as const } : item,
-    );
-    setApprovals(updated);
-    setTodaysBookings((prev) => prev + 1);
-    selectNextPending(updated, id);
-    if (target) {
-      showToast(`Approved ${target.requesterName}'s booking for ${target.venueName}`);
-    }
-  };
-
-  const handleReject = (id: string) => {
-    const target = approvals.find((item) => item.id === id);
-    const updated = approvals.map((item) =>
-      item.id === id ? { ...item, status: 'rejected' as const } : item,
-    );
-    setApprovals(updated);
-    selectNextPending(updated, id);
-    if (target) {
-      showToast(`Rejected ${target.requesterName}'s booking for ${target.venueName}`);
-    }
-  };
-
-  const handleAddVenue = (newVenue: Omit<VenueItem, 'id' | 'rating' | 'reviewCount'>) => {
-    const created: VenueItem = {
-      ...newVenue,
-      id: `venue-${Date.now()}`,
-      rating: 4.8,
-      reviewCount: 0,
-    };
-    setVenues((prev) => [...prev, created]);
-    showToast(`Added "${created.name}" to your active facilities`);
-  };
-
   return (
     <div className="sporteo-dashboard-stack">
       <div className="sporteo-header-card">
@@ -180,23 +138,17 @@ export function VenueDashboardView({
           <VenueApprovalSection
             approvals={filteredApprovals}
             selectedId={selectedApprovalId}
-            onSelect={setSelectedApprovalId}
-            onApprove={handleApprove}
-            onReject={handleReject}
+            onSelect={onSelectApproval}
+            onApprove={onApproveBooking}
+            onReject={onRejectBooking}
           />
 
           <VenuesSection
             venues={filteredVenues}
-            onAddVenue={handleAddVenue}
+            onAddVenue={onAddVenue}
             onOpenVenueProfile={() => onSelectSection('Venue Profiles')}
           />
         </>
-      )}
-
-      {toastMessage && (
-        <div role="status" className="sporteo-toast">
-          {toastMessage}
-        </div>
       )}
     </div>
   );

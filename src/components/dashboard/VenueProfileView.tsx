@@ -2,6 +2,18 @@ import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CITY_SPORTS_ARENA_PROFILE } from '../../data/mock-venue-dashboard';
 import {
+  CALENDAR_DAYS,
+  CALENDAR_MONTHS,
+  CALENDAR_TIME_SLOTS,
+  CALENDAR_WEEKS,
+} from '../../types/venue-dashboard';
+import type {
+  CalendarDay,
+  CalendarMonth,
+  CalendarSlotId,
+  CalendarWeek,
+} from '../../types/venue-dashboard';
+import {
   CheckIcon,
   CloseIcon,
   MailIcon,
@@ -147,7 +159,22 @@ function StreetMapVisual() {
   );
 }
 
-export function VenueProfileView() {
+interface VenueProfileViewProps {
+  onCreateBookingRequest: (params: {
+    requesterName: string;
+    venueName: string;
+    month: CalendarMonth;
+    week: CalendarWeek;
+    day: CalendarDay;
+    slotId: CalendarSlotId;
+  }) => void;
+  onNotify: (message: string) => void;
+}
+
+export function VenueProfileView({
+  onCreateBookingRequest,
+  onNotify,
+}: VenueProfileViewProps) {
   const venue = CITY_SPORTS_ARENA_PROFILE;
   const [globalSearch, setGlobalSearch] = useState('');
   const [facilitySearch, setFacilitySearch] = useState('');
@@ -157,16 +184,11 @@ export function VenueProfileView() {
     imageUrl: string;
   } | null>(null);
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
-  const [bookingDate, setBookingDate] = useState('2026-10-28');
-  const [bookingSlot, setBookingSlot] = useState('17:00 - 19:00');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const showToast = (message: string) => {
-    setToastMessage(message);
-    window.setTimeout(() => {
-      setToastMessage((prev) => (prev === message ? null : prev));
-    }, 3000);
-  };
+  const [requesterName, setRequesterName] = useState('');
+  const [bookingMonth, setBookingMonth] = useState<CalendarMonth>('JAN');
+  const [bookingWeek, setBookingWeek] = useState<CalendarWeek>(1);
+  const [bookingDay, setBookingDay] = useState<CalendarDay>('WED');
+  const [bookingSlotId, setBookingSlotId] = useState<CalendarSlotId>('08:00-09:00');
 
   const filteredFacilities = useMemo(() => {
     const query = (facilitySearch || globalSearch).trim().toLowerCase();
@@ -193,10 +215,10 @@ export function VenueProfileView() {
     setSelectedFacilityIds((prev) => {
       const exists = prev.includes(id);
       if (exists) {
-        showToast(`Removed "${name}" from booking add-ons`);
+        onNotify(`Removed "${name}" from booking add-ons`);
         return prev.filter((item) => item !== id);
       }
-      showToast(`Added "${name}" to booking add-ons`);
+      onNotify(`Added "${name}" to booking add-ons`);
       return [...prev, id];
     });
   };
@@ -206,16 +228,27 @@ export function VenueProfileView() {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
       }
-      showToast(`Copied link for ${venue.name}`);
+      onNotify(`Copied link for ${venue.name}`);
     } catch {
-      showToast(`Share link ready for ${venue.name}`);
+      onNotify(`Share link ready for ${venue.name}`);
     }
   };
 
   const handleConfirmBooking = (e: FormEvent) => {
     e.preventDefault();
+    if (!requesterName.trim()) return;
+
+    onCreateBookingRequest({
+      requesterName: requesterName.trim(),
+      venueName: venue.name,
+      month: bookingMonth,
+      week: bookingWeek,
+      day: bookingDay,
+      slotId: bookingSlotId,
+    });
+
+    setRequesterName('');
     setIsBookModalOpen(false);
-    showToast(`Booking request submitted for ${venue.name} (${bookingDate})`);
   };
 
   const selectedFacilities = venue.facilities.filter((f) =>
@@ -249,7 +282,7 @@ export function VenueProfileView() {
         <div className="sporteo-profile-actions-col">
           <button
             type="button"
-            onClick={() => showToast('Verification checklist is up to date')}
+            onClick={() => onNotify('Verification checklist is up to date')}
             className="sporteo-btn-verify-pill"
           >
             Complete verification
@@ -498,27 +531,78 @@ export function VenueProfileView() {
 
             <form onSubmit={handleConfirmBooking} className="sporteo-form">
               <div>
-                <label className="sporteo-field-label">Preferred Date</label>
+                <label className="sporteo-field-label">Customer / Team Name</label>
                 <input
-                  type="date"
+                  type="text"
                   required
-                  value={bookingDate}
-                  onChange={(e) => setBookingDate(e.target.value)}
+                  value={requesterName}
+                  onChange={(e) => setRequesterName(e.target.value)}
+                  placeholder="e.g. A. Perera"
                   className="sporteo-input"
                 />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+                <div>
+                  <label className="sporteo-field-label">Month</label>
+                  <select
+                    value={bookingMonth}
+                    onChange={(e) => setBookingMonth(e.target.value as CalendarMonth)}
+                    className="sporteo-input"
+                  >
+                    {CALENDAR_MONTHS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="sporteo-field-label">Week</label>
+                  <select
+                    value={bookingWeek}
+                    onChange={(e) =>
+                      setBookingWeek(Number(e.target.value) as CalendarWeek)
+                    }
+                    className="sporteo-input"
+                  >
+                    {CALENDAR_WEEKS.map((w) => (
+                      <option key={w} value={w}>
+                        Week {w}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="sporteo-field-label">Day</label>
+                  <select
+                    value={bookingDay}
+                    onChange={(e) => setBookingDay(e.target.value as CalendarDay)}
+                    className="sporteo-input"
+                  >
+                    {CALENDAR_DAYS.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div>
                 <label className="sporteo-field-label">Time Slot</label>
                 <select
-                  value={bookingSlot}
-                  onChange={(e) => setBookingSlot(e.target.value)}
+                  value={bookingSlotId}
+                  onChange={(e) => setBookingSlotId(e.target.value as CalendarSlotId)}
                   className="sporteo-input"
                 >
-                  <option value="08:00 - 10:00">08:00 - 10:00</option>
-                  <option value="15:00 - 17:00">15:00 - 17:00</option>
-                  <option value="17:00 - 19:00">17:00 - 19:00</option>
-                  <option value="19:00 - 21:00">19:00 - 21:00</option>
+                  {CALENDAR_TIME_SLOTS.map((slot) => (
+                    <option key={slot.id} value={slot.id}>
+                      {slot.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -545,17 +629,11 @@ export function VenueProfileView() {
                   Cancel
                 </button>
                 <button type="submit" className="sporteo-btn-book-now">
-                  Confirm Booking
+                  Submit Request
                 </button>
               </div>
             </form>
           </div>
-        </div>
-      )}
-
-      {toastMessage && (
-        <div role="status" className="sporteo-toast">
-          {toastMessage}
         </div>
       )}
     </div>
