@@ -1,0 +1,2748 @@
+/* =========================================
+   SPORTEO PLAYER PORTAL
+========================================= */
+
+.player-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #090d16;
+  color: #f3f7ff;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Sidebar */
+
+.player-sidebar {
+  width: 270px;
+  min-width: 270px;
+  height: 100vh;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  background: #090d16;
+  border-right: 1px solid #1e293b;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.player-sidebar::-webkit-scrollbar,
+.player-content::-webkit-scrollbar {
+  display: none;
+}
+
+.player-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 35px;
+}
+
+.player-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #10b981;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-brand h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.player-brand span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #96a4bb;
+}
+
+.player-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.player-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-nav-heading {
+  margin: 0 10px 10px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.player-nav-link {
+  min-height: 45px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 9px;
+  color: #96a4bb;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.player-nav-link:hover {
+  background: #172234;
+  color: #ffffff;
+}
+
+.player-nav-link.active {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  font-weight: 700;
+}
+
+.player-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 20px 10px 5px;
+  border-top: 1px solid #1e293b;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.player-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+/* Main */
+
+.player-main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Navbar */
+
+.player-navbar {
+  min-height: 82px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111827;
+  border-bottom: 1px solid #263246;
+}
+
+.player-navbar-heading h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 20px;
+}
+
+.player-navbar-heading p {
+  margin: 5px 0 0;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.player-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-search {
+  width: 300px;
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #090d16;
+  border: 1px solid #263246;
+  border-radius: 10px;
+  color: #96a4bb;
+}
+
+.player-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f3f7ff;
+  font-size: 11px;
+}
+
+.player-search input::placeholder {
+  color: #96a4bb;
+}
+
+.player-navbar-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: #172234;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.player-notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border: 1px solid #111827;
+  border-radius: 50%;
+}
+
+.player-navbar-divider {
+  height: 35px;
+  width: 1px;
+  background: #263246;
+}
+
+.player-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  color: #96a4bb;
+  cursor: pointer;
+}
+
+.player-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.player-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.player-profile-info strong {
+  color: #f3f7ff;
+  font-size: 11px;
+}
+
+.player-profile-info span {
+  font-size: 10px;
+}
+
+/* Page Content */
+
+.player-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.player-dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Verification */
+
+.player-verification {
+  min-height: 55px;
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 11px;
+}
+
+.verification-message {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.verification-badge {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #172234;
+  color: #f59e0b;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.verification-message p {
+  margin: 0;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.verification-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #172234;
+  color: #f3f7ff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Statistics */
+
+.player-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.player-stat-card {
+  min-width: 0;
+  padding: 19px;
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 13px;
+}
+
+.player-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.player-stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #172234;
+  color: #10b981;
+}
+
+.player-stat-trend {
+  color: #10b981;
+}
+
+.player-stat-card p {
+  margin: 0 0 8px;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.player-stat-card h2 {
+  margin: 0 0 8px;
+  color: #f3f7ff;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.player-stat-description {
+  color: #10b981;
+  font-size: 10px;
+}
+
+/* Panels */
+
+.player-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.player-panel {
+  min-width: 0;
+  padding: 22px;
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 14px;
+}
+
+.player-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.player-section-heading h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 16px;
+}
+
+.player-section-heading p {
+  margin: 6px 0 0;
+  color: #96a4bb;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.player-text-button {
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Booking */
+
+.booking-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.booking-sport,
+.booking-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.booking-sport {
+  color: #f3f7ff;
+}
+
+.booking-sport svg {
+  color: #10b981;
+}
+
+.booking-sport strong {
+  font-weight: 600;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.booking-actions button {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 8px;
+  color: #f3f7ff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-reschedule {
+  background: #172234;
+}
+
+.booking-cancel {
+  background: #b50e0e;
+}
+
+/* Loyalty */
+
+.loyalty-points {
+  margin: 28px 0;
+  color: #10b981;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.loyalty-progress-bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #263246;
+}
+
+.loyalty-progress-bar span {
+  display: block;
+  width: 65%;
+  height: 100%;
+  border-radius: 10px;
+  background: #10b981;
+}
+
+.loyalty-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.loyalty-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Recommended Coaches */
+
+.recommended-panel {
+  margin-bottom: 25px;
+}
+
+.player-outline-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid #10b981;
+  border-radius: 7px;
+  background: #172234;
+  color: #10b981;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.coach-card {
+  padding: 17px;
+  background: #172234;
+  border: 1px solid #263246;
+  border-radius: 11px;
+  transition: border-color 0.2s ease;
+}
+
+.coach-card:hover {
+  border-color: #10b981;
+}
+
+.coach-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.coach-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.coach-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.coach-match {
+  color: #10b981;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.coach-card h3 {
+  margin: 0 0 5px;
+  color: #f3f7ff;
+  font-size: 13px;
+}
+
+.coach-card > p {
+  margin: 0;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.coach-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 13px;
+  color: #fbbf24;
+  font-size: 10px;
+}
+
+.coach-verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: #10b981;
+}
+
+.coach-profile-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #090d16;
+  color: #f3f7ff;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coach-profile-button:hover {
+  border-color: #10b981;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .player-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .player-sidebar {
+    width: 70px;
+    min-width: 70px;
+    padding: 20px 8px;
+  }
+
+  .player-brand {
+    justify-content: center;
+    padding: 0 0 25px;
+  }
+
+  .player-brand > div:last-child,
+  .player-nav-heading,
+  .player-nav-link span,
+  .player-sidebar-footer span {
+    display: none;
+  }
+
+  .player-nav-link {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .player-sidebar-footer {
+    justify-content: center;
+  }
+
+  .player-navbar {
+    padding: 0 15px;
+  }
+
+  .player-search,
+  .player-profile-info,
+  .player-navbar-divider,
+  .player-profile > svg {
+    display: none;
+  }
+
+  .player-content {
+    padding: 17px;
+  }
+
+  .verification-message {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .player-verification {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .player-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-section-heading {
+    flex-direction: column;
+  }
+
+  .booking-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   FIND COACHES PAGE
+========================================= */
+
+.player-coaches-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.player-coaches-panel {
+  min-height: 725px;
+  padding: 28px;
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 16px;
+}
+
+.player-coaches-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.player-coaches-heading h1 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.player-coaches-heading p {
+  margin: 7px 0 0;
+  color: #96a4bb;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.coach-result-count {
+  padding: 7px 11px;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  color: #10b981;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Filters */
+
+.coach-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(150px, 0.8fr) minmax(220px, 1.5fr);
+  gap: 15px;
+  align-items: end;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #263246;
+}
+
+.coach-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coach-filter-group label {
+  color: #e9eff6;
+  font-size: 12px;
+}
+
+.coach-select-wrapper,
+.coach-filter-select,
+.coach-search-box {
+  height: 38px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #292f3b;
+  border-radius: 10px;
+  background: #090d16;
+  color: #96a4bb;
+}
+
+.coach-select-wrapper select,
+.coach-filter-select {
+  width: 100%;
+  outline: none;
+  color: #96a4bb;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.coach-select-wrapper select {
+  border: 0;
+  background: transparent;
+}
+
+.coach-filter-select {
+  appearance: auto;
+}
+
+.coach-select-wrapper select option,
+.coach-filter-select option {
+  background: #111827;
+  color: #f3f7ff;
+}
+
+.coach-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f3f7ff;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.coach-search-box input::placeholder {
+  color: #96a4bb;
+}
+
+.coach-search-box button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: #96a4bb;
+  cursor: pointer;
+}
+
+.coach-results-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.coach-results-info strong {
+  color: #f3f7ff;
+}
+
+.coach-demo-label {
+  color: #fbbf24;
+  font-size: 9px;
+}
+
+/* Coach grid */
+
+.player-coach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.player-coach-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #10b981;
+  border-radius: 9px;
+  background: #172234;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.player-coach-card:hover {
+  transform: translateY(-2px);
+  background: #1b2a40;
+  border-color: #34d399;
+}
+
+.player-coach-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-coach-photo {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.player-coach-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.player-coach-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-coach-identity h3 {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-coach-identity > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.player-coach-identity .player-coach-match {
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.player-coach-bookmark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #090d16;
+  color: #96a4bb;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.player-coach-bookmark:hover {
+  border-color: #10b981;
+  color: #f3f7ff;
+}
+
+.player-coach-bookmark.saved {
+  color: #10b981;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.player-coach-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #263246;
+}
+
+.player-coach-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.player-coach-meta span:first-child {
+  color: #fbbf24;
+}
+
+.player-coach-meta span:nth-child(2) {
+  color: #10b981;
+}
+
+.player-coach-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.player-coach-card-footer > span {
+  color: #f3f7ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.player-coach-card-footer small {
+  color: #96a4bb;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.player-coach-card-footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #090d16;
+  color: #f3f7ff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.player-coach-card-footer button:hover {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+/* Empty state */
+
+.coach-empty-state {
+  padding: 65px 20px;
+  text-align: center;
+  color: #96a4bb;
+}
+
+.coach-empty-state > svg {
+  color: #10b981;
+}
+
+.coach-empty-state h3 {
+  margin: 14px 0 7px;
+  color: #f3f7ff;
+  font-size: 16px;
+}
+
+.coach-empty-state p {
+  font-size: 11px;
+}
+
+.coach-empty-state button,
+.coach-empty-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 14px;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  background: transparent;
+  color: #10b981;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.coach-empty-state button:hover,
+.coach-empty-action-link:hover {
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.player-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.player-inline-link:hover {
+  color: #34d399;
+}
+
+/* Player section placeholder pages */
+
+.player-placeholder-panel {
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding: 40px 32px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+  text-align: center;
+}
+
+.player-placeholder-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+.player-placeholder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 5px 11px;
+  border: 1px solid #263246;
+  border-radius: 999px;
+  background: #172234;
+  color: #f59e0b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.player-placeholder-panel h1 {
+  margin: 0 0 10px;
+  color: #f3f7ff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.player-placeholder-description {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  color: #96a4bb;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.player-placeholder-features {
+  max-width: 520px;
+  margin: 0 auto 26px;
+  padding: 20px 22px;
+  border: 1px solid #263246;
+  border-radius: 12px;
+  background: #172234;
+  text-align: left;
+}
+
+.player-placeholder-features h2 {
+  margin: 0 0 12px;
+  color: #f3f7ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.player-placeholder-features ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.player-placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.player-placeholder-actions .player-outline-button {
+  text-decoration: none;
+  font-size: 12px;
+  padding: 10px 15px;
+}
+
+.player-secondary-link {
+  padding: 10px 15px;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #090d16;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.player-secondary-link:hover {
+  border-color: #10b981;
+  color: #f3f7ff;
+}
+
+/* =========================================
+   COACH BOOKING PAGE
+========================================= */
+
+.coach-booking-page {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.coach-booking-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.coach-booking-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.coach-booking-back-link:hover {
+  color: #10b981;
+}
+
+.coach-booking-state-card {
+  max-width: 560px;
+  margin: 28px auto;
+  padding: 36px 28px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+  text-align: center;
+}
+
+.coach-booking-state-card h2 {
+  margin: 0 0 8px;
+  color: #f3f7ff;
+  font-size: 19px;
+}
+
+.coach-booking-state-card p {
+  margin: 0 0 20px;
+  color: #96a4bb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.coach-booking-state-card.error p {
+  color: #f87171;
+}
+
+.coach-booking-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.coach-booking-state-actions .player-outline-button {
+  text-decoration: none;
+  font-size: 12px;
+  padding: 10px 15px;
+}
+
+.coach-booking-retry-btn {
+  padding: 10px 16px;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  background: #10b981;
+  color: #052e16;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Coach Profile Header */
+
+.coach-booking-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.coach-booking-coach-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.coach-booking-avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #263246;
+  border-radius: 50%;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.coach-booking-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.coach-booking-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.coach-booking-name-row h1 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.coach-booking-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.coach-booking-sport {
+  margin: 4px 0 8px;
+  color: #10b981;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.coach-booking-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.coach-booking-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.coach-booking-meta .star-icon {
+  color: #fbbf24;
+}
+
+.coach-booking-rate-pill {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border: 1px solid #263246;
+  border-radius: 12px;
+  background: #172234;
+  text-align: right;
+}
+
+.coach-booking-rate-pill span {
+  display: block;
+  margin-bottom: 4px;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.coach-booking-rate-pill strong {
+  color: #f3f7ff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Booking Grid */
+
+.coach-booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.coach-booking-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.coach-booking-card {
+  padding: 22px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.coach-booking-card-heading {
+  margin-bottom: 16px;
+}
+
+.coach-booking-card-heading h2,
+.coach-booking-calendar-header h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.coach-booking-card-heading p,
+.coach-booking-calendar-header p {
+  margin: 5px 0 0;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+/* Session Types */
+
+.coach-booking-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coach-booking-option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 12px;
+  border: 1px solid #263246;
+  border-radius: 12px;
+  background: #172234;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.coach-booking-option-card:hover {
+  border-color: #10b981;
+  color: #f3f7ff;
+}
+
+.coach-booking-option-card.selected {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+/* Duration Selection */
+
+.coach-booking-duration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coach-booking-duration-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 10px;
+  border: 1px solid #263246;
+  border-radius: 10px;
+  background: #172234;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.coach-booking-duration-btn:hover {
+  border-color: #10b981;
+  color: #f3f7ff;
+}
+
+.coach-booking-duration-btn.selected {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+/* Calendar */
+
+.coach-booking-calendar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.coach-booking-month-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coach-booking-month-nav span {
+  min-width: 122px;
+  text-align: center;
+  color: #f3f7ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.coach-booking-month-nav button {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #263246;
+  border-radius: 8px;
+  background: #172234;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.coach-booking-month-nav button:hover:not(:disabled) {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.coach-booking-month-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.coach-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.coach-calendar-weekdays span {
+  color: #96a4bb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.coach-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.coach-calendar-empty {
+  height: 40px;
+}
+
+.coach-calendar-day {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #263246;
+  border-radius: 9px;
+  background: #172234;
+  color: #f3f7ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.coach-calendar-day:hover:not(:disabled) {
+  border-color: #10b981;
+}
+
+.coach-calendar-day.today {
+  border-color: #34d399;
+}
+
+.coach-calendar-day.selected {
+  border-color: #10b981;
+  background: #10b981;
+  color: #052e16;
+  font-weight: 800;
+}
+
+.coach-calendar-day.past,
+.coach-calendar-day.unavailable {
+  border-color: #1e293b;
+  background: #0d1320;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.coach-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #263246;
+  color: #96a4bb;
+  font-size: 11px;
+}
+
+.coach-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.available {
+  background: #172234;
+  border: 1px solid #263246;
+}
+
+.legend-dot.selected {
+  background: #10b981;
+}
+
+.legend-dot.unavailable {
+  background: #0d1320;
+  border: 1px solid #1e293b;
+}
+
+/* Time Slots */
+
+.coach-booking-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coach-booking-slot-btn {
+  padding: 11px 10px;
+  border: 1px solid #263246;
+  border-radius: 10px;
+  background: #172234;
+  color: #f3f7ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.coach-booking-slot-btn:hover:not(:disabled) {
+  border-color: #10b981;
+}
+
+.coach-booking-slot-btn.selected {
+  border-color: #10b981;
+  background: #10b981;
+  color: #052e16;
+  font-weight: 700;
+}
+
+.coach-booking-slot-btn.unavailable {
+  border-color: #1e293b;
+  background: #0d1320;
+  color: #475569;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.coach-booking-slots-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 26px 16px;
+  border: 1px dashed #263246;
+  border-radius: 10px;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+/* Booking Summary */
+
+.coach-booking-summary-card {
+  position: sticky;
+  top: 20px;
+  padding: 24px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.coach-booking-summary-card h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.coach-booking-summary-subtitle {
+  margin: 6px 0 18px;
+  color: #96a4bb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.coach-booking-summary-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coach-booking-summary-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.coach-booking-summary-list dt {
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.coach-booking-summary-list dd {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.coach-booking-summary-list dd.muted {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.coach-booking-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 12px;
+  background: #172234;
+}
+
+.coach-booking-total-row span {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.coach-booking-total-row strong {
+  color: #10b981;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.coach-booking-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.coach-booking-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.coach-booking-alert.warning {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.09);
+  color: #fcd34d;
+}
+
+.coach-booking-alert.error {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+.coach-booking-alert.success {
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.coach-booking-alert.success p {
+  margin: 4px 0 0;
+  color: #cbd5e1;
+}
+
+.coach-booking-submit-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid #10b981;
+  border-radius: 10px;
+  background: #10b981;
+  color: #052e16;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.coach-booking-submit-btn:hover:not(:disabled) {
+  background: #34d399;
+  border-color: #34d399;
+}
+
+.coach-booking-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.coach-booking-footnote {
+  margin: 12px 0 0;
+  color: #96a4bb;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .coach-booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-booking-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 650px) {
+  .coach-booking-topbar,
+  .coach-booking-header-card,
+  .coach-booking-calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .coach-booking-rate-pill {
+    width: 100%;
+    text-align: left;
+  }
+
+  .coach-booking-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-booking-duration-grid,
+  .coach-booking-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Coach feedback state (loading / error) */
+
+.coach-feedback-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.coach-feedback-state p {
+  margin: 0 0 12px;
+}
+
+.coach-feedback-state.error p {
+  color: #f87171;
+}
+
+.coach-feedback-state button {
+  padding: 8px 14px;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  background: transparent;
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Coach preview modal */
+
+.coach-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 8, 16, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.coach-preview-modal {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #263246;
+  border-radius: 18px;
+  background: #111827;
+  color: #f3f7ff;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  scrollbar-width: thin;
+  scrollbar-color: #263246 transparent;
+}
+
+.coach-modal-banner {
+  position: relative;
+  height: 84px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #0b241f 0%, #101f33 58%, #142238 100%);
+  border-bottom: 1px solid #263246;
+}
+
+.coach-modal-banner-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.coach-modal-sport-pill,
+.coach-modal-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.coach-modal-sport-pill {
+  background: rgba(9, 13, 22, 0.65);
+  border: 1px solid #263246;
+  color: #cbd5e1;
+}
+
+.coach-modal-verified-pill {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.coach-modal-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  background: rgba(9, 13, 22, 0.65);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.coach-modal-close:hover {
+  border-color: #10b981;
+  background: #172234;
+  color: #f3f7ff;
+}
+
+.coach-modal-close:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.coach-modal-body {
+  padding: 0 24px 24px;
+}
+
+.coach-modal-identity {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: -40px;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.coach-modal-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.coach-modal-photo {
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #111827;
+  border-radius: 50%;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.coach-modal-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.coach-modal-avatar-check {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #111827;
+  border-radius: 50%;
+  background: #10b981;
+  color: #052e16;
+}
+
+.coach-modal-title-group {
+  min-width: 0;
+  padding-top: 44px;
+}
+
+.coach-modal-title-group h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.coach-modal-subtitle {
+  margin: 3px 0 6px;
+  color: #34d399;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.coach-modal-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.coach-modal-dot {
+  color: #475569;
+}
+
+.coach-modal-distance {
+  color: #cbd5e1;
+}
+
+.coach-modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.coach-modal-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 13px 14px;
+  border: 1px solid #263246;
+  border-radius: 12px;
+  background: #172234;
+}
+
+.coach-modal-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.coach-modal-stat.match .coach-modal-stat-icon {
+  color: #10b981;
+}
+
+.coach-modal-stat.rating .coach-modal-stat-icon {
+  color: #fbbf24;
+}
+
+.coach-modal-stat.experience .coach-modal-stat-icon {
+  color: #60a5fa;
+}
+
+.coach-modal-stat strong {
+  color: #f3f7ff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.coach-modal-stat-label {
+  color: #96a4bb;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.coach-modal-section {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.coach-modal-section h3 {
+  margin: 0 0 8px;
+  color: #96a4bb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.coach-modal-bio {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.coach-modal-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coach-modal-specialties span {
+  padding: 6px 12px;
+  border: 1px solid #263246;
+  border-radius: 999px;
+  background: #090d16;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.coach-modal-fee-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 15px 18px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 12px;
+  background: #0f1b2b;
+}
+
+.coach-modal-fee-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #96a4bb;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.coach-modal-fee-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.coach-modal-fee-value strong {
+  color: #f3f7ff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.coach-modal-fee-value span {
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.coach-modal-fee-note {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.coach-modal-booking-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+}
+
+.coach-modal-booking-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.coach-modal-booking-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.coach-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.coach-modal-save-button,
+.coach-modal-primary-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.coach-modal-save-button {
+  flex: 0 0 auto;
+  min-width: 112px;
+  border: 1px solid #263246;
+  background: #172234;
+  color: #f3f7ff;
+}
+
+.coach-modal-save-button:hover {
+  border-color: #10b981;
+  color: #34d399;
+}
+
+.coach-modal-save-button.saved {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.coach-modal-primary-button {
+  flex: 1;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #052e16;
+}
+
+.coach-modal-primary-button:hover {
+  background: #34d399;
+  border-color: #34d399;
+}
+
+.coach-modal-save-button:active,
+.coach-modal-primary-button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .player-coach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coach-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coach-search-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .player-coaches-panel {
+    padding: 16px;
+  }
+
+  .player-coaches-heading {
+    flex-direction: column;
+  }
+
+  .coach-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-search-box {
+    grid-column: auto;
+  }
+
+  .player-coach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-modal-body {
+    padding: 0 18px 18px;
+  }
+
+  .coach-modal-identity {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-top: -44px;
+  }
+
+  .coach-modal-title-group {
+    padding-top: 0;
+  }
+
+  .coach-modal-location {
+    justify-content: center;
+  }
+
+  .coach-modal-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .coach-modal-stat {
+    align-items: center;
+    text-align: center;
+    padding: 10px 6px;
+  }
+
+  .coach-modal-stat strong {
+    font-size: 15px;
+  }
+
+  .coach-modal-fee-card,
+  .coach-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .coach-modal-fee-note {
+    text-align: center;
+  }
+
+  .coach-modal-save-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   BOOKING PENDING / COACH CONFIRMATION
+========================================= */
+
+.booking-pending-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-pending-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.booking-pending-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.booking-pending-back:hover {
+  color: #10b981;
+}
+
+.booking-pending-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.booking-pending-card {
+  padding: 24px;
+  border: 1px solid #263246;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.booking-pending-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.booking-pending-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+}
+
+.booking-pending-heading h1 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.booking-pending-heading p {
+  margin: 5px 0 0;
+  color: #96a4bb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.booking-pending-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.booking-pending-status.confirmed {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+.booking-pending-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.booking-pending-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #263246;
+}
+
+.booking-pending-detail span {
+  color: #96a4bb;
+  font-size: 12px;
+}
+
+.booking-pending-detail strong {
+  color: #f3f7ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.booking-pending-reference {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border: 1px solid #263246;
+  border-radius: 10px;
+  background: #172234;
+}
+
+.booking-pending-reference span {
+  display: block;
+  margin-bottom: 5px;
+  color: #96a4bb;
+  font-size: 10px;
+}
+
+.booking-pending-reference strong {
+  color: #f3f7ff;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.booking-pending-payment-card h2 {
+  margin: 0 0 8px;
+  color: #f3f7ff;
+  font-size: 16px;
+}
+
+.booking-pending-payment-card > p {
+  margin: 0 0 18px;
+  color: #96a4bb;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.booking-pending-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 15px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 11px;
+  background: #172234;
+}
+
+.booking-pending-total span {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.booking-pending-total strong {
+  color: #10b981;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.booking-pending-checkout {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid #10b981;
+  border-radius: 10px;
+  background: #10b981;
+  color: #052e16;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.booking-pending-checkout:disabled {
+  border-color: #334155;
+  background: #263246;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.booking-pending-note {
+  margin: 12px 0 0;
+  color: #96a4bb;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.booking-pending-demo-note {
+  margin-top: 18px;
+  padding: 11px 13px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.06);
+  color: #fcd34d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .booking-pending-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .booking-pending-card {
+    padding: 18px;
+  }
+
+  .booking-pending-detail {
+    align-items: flex-start;
+  }
+
+  .booking-pending-heading h1 {
+    font-size: 17px;
+  }
+}
