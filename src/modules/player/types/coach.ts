@@ -1,4 +1,13 @@
+
 import type { SportFilterValue, SportName } from "../constants/sports";
+
+export type SessionDuration = 60 | 90 | 120 | 180;
+
+export interface SessionPackage {
+  durationMinutes: SessionDuration;
+  price: number;
+  currency: "LKR";
+}
 
 export interface Coach {
   id: string;
@@ -9,7 +18,7 @@ export interface Coach {
   location: string;
   distanceKm: number;
   experience: number;
-  sessionFee: number;
+  sessionPackages: SessionPackage[];
   verified: boolean;
   bio: string;
   specialties: string[];

@@ -45,10 +45,15 @@ function PlayerNavbar() {
         title: "Book Coaching Session",
         subtitle: "Select session type, duration, date, and available time",
       }
-    : (pageDetails[location.pathname] ?? {
-        title: "Player Portal",
-        subtitle: "Manage your sports journey",
-      });
+    : location.pathname.startsWith("/player/coaches/bookings/")
+      ? {
+          title: "Booking Confirmation",
+          subtitle: "Track coach confirmation status and M5 payment readiness",
+        }
+      : (pageDetails[location.pathname] ?? {
+          title: "Player Portal",
+          subtitle: "Manage your sports journey",
+        });
 
   return (
     <header className="player-navbar">

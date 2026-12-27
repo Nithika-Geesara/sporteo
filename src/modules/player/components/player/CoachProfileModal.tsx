@@ -14,7 +14,11 @@ import {
 } from "lucide-react";
 
 import type { Coach } from "../../types/coach";
-import { formatLKR, getInitials } from "../../utils/formatters";
+import {
+  formatDuration,
+  formatLKR,
+  getInitials,
+} from "../../utils/formatters";
 
 interface CoachProfileModalProps {
   coach: Coach | null;
@@ -215,18 +219,40 @@ function CoachProfileModal({
                 </div>
               )}
 
-              {/* Session Fee Card */}
-              <div className="coach-modal-fee-card">
-                <div>
-                  <span className="coach-modal-fee-label">Session Fee</span>
-                  <div className="coach-modal-fee-value">
-                    <strong>{formatLKR(coach.sessionFee)}</strong>
-                    <span>/ session</span>
-                  </div>
-                </div>
+              {/* Session Packages */}
+              <div className="coach-modal-section coach-modal-packages">
+                <h3>Session Packages</h3>
 
-                <span className="coach-modal-fee-note">1-on-1 Training</span>
+                {coach.sessionPackages.length === 0 ? (
+                  <p className="coach-modal-bio">
+                    No session packages are currently available for this coach.
+                  </p>
+                ) : (
+                  <div className="coach-modal-package-list">
+                    {coach.sessionPackages
+                      .slice()
+                      .sort((a, b) => a.durationMinutes - b.durationMinutes)
+                      .map((sessionPackage) => (
+                        <div
+                          key={sessionPackage.durationMinutes}
+                          className="coach-modal-package-item"
+                        >
+                          <div className="coach-modal-package-duration">
+                            <strong>
+                              {formatDuration(sessionPackage.durationMinutes)}
+                            </strong>
+                            <span>1-on-1 Training</span>
+                          </div>
+
+                          <strong className="coach-modal-package-price">
+                            {formatLKR(sessionPackage.price)}
+                          </strong>
+                        </div>
+                      ))}
+                  </div>
+                )}
               </div>
+
 
               {/* Actions */}
               <div className="coach-modal-actions">
@@ -250,6 +276,7 @@ function CoachProfileModal({
                   type="button"
                   className="coach-modal-primary-button"
                   onClick={handleRequestSession}
+                  disabled={coach.sessionPackages.length === 0}
                 >
                   <CalendarPlus size={16} />
                   <span>Request Session</span>

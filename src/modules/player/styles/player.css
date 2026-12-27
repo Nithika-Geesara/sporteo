@@ -1097,6 +1097,23 @@
   color: #10b981;
 }
 
+.player-coach-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player-coach-card-footer .player-coach-book-btn {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+.player-coach-card-footer .player-coach-book-btn:hover {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
 /* Empty state */
 
 .coach-empty-state {
@@ -2285,52 +2302,62 @@
   font-weight: 500;
 }
 
-.coach-modal-fee-card {
+
+/* Coach Session Packages */
+.coach-modal-packages {
+  margin-top: 6px;
+}
+
+.coach-modal-package-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coach-modal-package-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 6px;
-  padding: 15px 18px;
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(16, 185, 129, 0.22);
   border-radius: 12px;
   background: #0f1b2b;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.coach-modal-fee-label {
-  display: block;
-  margin-bottom: 4px;
-  color: #96a4bb;
-  font-size: 11px;
-  font-weight: 500;
+.coach-modal-package-item:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: #132438;
 }
 
-.coach-modal-fee-value {
+.coach-modal-package-duration {
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
-.coach-modal-fee-value strong {
+.coach-modal-package-duration strong {
   color: #f3f7ff;
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.coach-modal-fee-value span {
+.coach-modal-package-duration span {
   color: #96a4bb;
-  font-size: 12px;
+  font-size: 10px;
 }
 
-.coach-modal-fee-note {
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(16, 185, 129, 0.14);
+.coach-modal-package-price {
+  flex-shrink: 0;
   color: #34d399;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 800;
   white-space: nowrap;
 }
+
 
 .coach-modal-booking-notice {
   display: flex;
