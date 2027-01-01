@@ -16,13 +16,13 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
 
-        {/* Independent Player Portal */}
+        {/* Independent Player & Coach Portals */}
         <Route path="/player/*" element={<PlayerRoutes />} />
+        <Route path="/coaching/*" element={<M2CoachingRoutes />} />
 
         {/* Shared application modules */}
         <Route element={<AppLayout />}>
           <Route path="/access/*" element={<M1AccessRoutes />} />
-          <Route path="/coaching/*" element={<M2CoachingRoutes />} />
           <Route path="/venues/*" element={<M3VenuesRoutes />} />
           <Route path="/discover/*" element={<M4SearchRoutes />} />
           <Route path="/payments/*" element={<M5PaymentsRoutes />} />

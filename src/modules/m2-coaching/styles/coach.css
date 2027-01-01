@@ -1,0 +1,26 @@
+/* Scoped styles for Sporteo Module 2 — Coach Portal */
+
+.coach-portal-shell {
+  background-color: #090d16;
+  color: #f3f7ff;
+  min-height: 100vh;
+}
+
+.coach-portal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #263246 transparent;
+}
+
+.coach-portal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.coach-portal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.coach-portal-scroll::-webkit-scrollbar-thumb {
+  background-color: #263246;
+  border-radius: 9999px;
+}
