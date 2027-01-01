@@ -33,7 +33,8 @@ src/modules/m3-venues/
     ├── VenueDashboardPage.tsx          # /venues
     ├── VenueProfilePage.tsx            # /venues/profiles
     ├── BookingCalendarPage.tsx         # /venues/calendar
-    └── VenueSectionPlaceholderPage.tsx # /venues/maintenance, /venues/revenue, /venues/verification
+    ├── MaintenancePage.tsx             # /venues/maintenance
+    └── VenueSectionPlaceholderPage.tsx # /venues/revenue, /venues/verification
 ```
 
 ### Rules for Future Development (Zero Merge Conflicts)
@@ -50,7 +51,7 @@ src/modules/m3-venues/
 | `/venues` | `VenueDashboardPage` | Venue Owner Dashboard (KPIs, Approval Section, Venues) |
 | `/venues/profiles` | `VenueProfilePage` | Venue Profile (`City Sports Arena` gallery, map, facilities, reviews, `Book Now`) |
 | `/venues/calendar` | `BookingCalendarPage` | Weekly Slot & Conflict Manager (synced live with approvals) |
-| `/venues/maintenance` | `VenueSectionPlaceholderPage` | Placeholder ready for Maintenance screen |
+| `/venues/maintenance` | `MaintenancePage` | Maintenance Estimation form, Ongoing Maintenance cards, and Completed works |
 | `/venues/revenue` | `VenueSectionPlaceholderPage` | Placeholder ready for Revenue & Payouts screen |
 | `/venues/verification` | `VenueSectionPlaceholderPage` | Placeholder ready for Profile & Verification screen |
 
@@ -83,6 +84,9 @@ src/modules/m3-venues/
 4. **Manual Slot Management (`reserveSlotManually` / `releaseSlot`)**
    - Clicking a `BOOKED` slot on `/venues/calendar` opens reservation details with **Release Slot**.
    - Clicking an `AVAILABLE` slot lists any matching pending requests (one-click **Approve**) or lets the owner manually reserve/block the slot.
+5. **Maintenance Estimation & Work Tracking (`createMaintenanceEstimation` / `completeMaintenanceWork`)**
+   - Submitting the **Maintenance Estimation** form on `/venues/maintenance` (`Arena name`, `Starting Date`, `Working Hours`, `Maintenance reason`, `Estimated Cost`, `estimated days`, `Additional Details`, `Employee details`) creates a new `ongoing` `MaintenanceRecord`, adds it to **On going Maintenance**, and live-increments the Dashboard's `On going Maintenance` KPI.
+   - Clicking **View more details** opens full estimation metadata and lets the owner **Mark as Completed**, moving the record into **Completed works** and decrementing the Dashboard KPI.
 
 ---
 

@@ -15,6 +15,7 @@ export function VenueDashboardPage() {
   const {
     approvals,
     venues,
+    maintenanceRecords,
     todaysBookings,
     selectedApprovalId,
     setSelectedApprovalId,
@@ -24,6 +25,11 @@ export function VenueDashboardPage() {
   } = useVenueOperations();
 
   const [searchQuery, setSearchQuery] = useState('');
+
+  const ongoingMaintenanceCount = useMemo(
+    () => maintenanceRecords.filter((item) => item.status === 'ongoing').length,
+    [maintenanceRecords],
+  );
 
   const kpiStats: KpiStat[] = useMemo(
     () => [
@@ -42,7 +48,7 @@ export function VenueDashboardPage() {
       {
         id: 'ongoing-maintenance',
         label: 'On going Maintenance',
-        value: formatTwoDigits(INITIAL_VENUE_DASHBOARD_DATA.ongoingMaintenanceCount),
+        value: formatTwoDigits(ongoingMaintenanceCount),
         delta: '+8.2% vs previous month',
       },
       {
@@ -52,7 +58,7 @@ export function VenueDashboardPage() {
         delta: '+8.2% vs previous month',
       },
     ],
-    [venues.length, todaysBookings],
+    [venues.length, todaysBookings, ongoingMaintenanceCount],
   );
 
   const normalizedQuery = searchQuery.trim().toLowerCase();

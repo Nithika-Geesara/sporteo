@@ -24,10 +24,8 @@
 
   color: var(--color-text-light);
   background-color: var(--color-bg-deep);
-  border-radius: 16px;
-  border: 1px solid var(--color-border);
-  overflow: hidden;
-  min-height: calc(100vh - 128px);
+  width: 100%;
+  min-height: 100vh;
 }
 
 .m3-venues-root *,
@@ -50,7 +48,7 @@
 
 .sporteo-shell {
   display: flex;
-  min-height: calc(100vh - 130px);
+  min-height: 100vh;
   background-color: var(--color-bg-deep);
   color: var(--color-text-light);
 }
@@ -1634,5 +1632,255 @@
   .sporteo-profile-actions-col {
     width: 100%;
     align-items: flex-start;
+  }
+}
+
+/* Maintenance Page */
+.sporteo-maint-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sporteo-maint-pill-title {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  background-color: var(--color-card-elevated);
+  border: 1px solid var(--color-border-subtle);
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: 18px;
+}
+
+.sporteo-maint-pill-title--inline {
+  margin-bottom: 0;
+}
+
+.sporteo-maint-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  align-items: center;
+}
+
+.sporteo-maint-input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-card-elevated);
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--color-text-light);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.sporteo-maint-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.sporteo-maint-input:focus {
+  border-color: var(--color-primary);
+}
+
+.sporteo-maint-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sporteo-maint-schedule-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.sporteo-maint-date-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-card-elevated);
+  color: var(--color-text-light);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sporteo-maint-date-pill:hover {
+  border-color: var(--color-primary);
+}
+
+.sporteo-maint-date-text {
+  white-space: nowrap;
+}
+
+.sporteo-maint-date-native {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.sporteo-maint-hours-pill {
+  flex: 1;
+  min-width: 145px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-card-elevated);
+  padding: 0 12px;
+}
+
+.sporteo-maint-hours-icon {
+  color: var(--color-text-muted);
+}
+
+.sporteo-maint-hours-select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.sporteo-maint-hours-select option {
+  background-color: var(--color-card-elevated);
+  color: var(--color-text-light);
+}
+
+.sporteo-maint-submit-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sporteo-maint-submit-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.sporteo-maint-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sporteo-maint-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card-elevated);
+  padding: 18px 16px;
+  transition: border-color 0.15s ease;
+}
+
+.sporteo-maint-card:hover {
+  border-color: var(--color-surface-hover);
+}
+
+.sporteo-maint-card--completed {
+  cursor: pointer;
+}
+
+.sporteo-meta-list--flush {
+  margin-top: 0;
+}
+
+.sporteo-maint-details-btn {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sporteo-maint-details-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.sporteo-maint-detail-grid {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sporteo-maint-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--color-text-light);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.sporteo-maint-detail-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.sporteo-maint-detail-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--color-text-soft);
+}
+
+.sporteo-maint-detail-notes p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+  .sporteo-maint-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sporteo-maint-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sporteo-maint-cards-grid {
+    grid-template-columns: 1fr;
   }
 }

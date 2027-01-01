@@ -144,3 +144,30 @@ export interface VenueProfileData {
   reviews: VenueReview[];
   facilities: VenueFacility[];
 }
+
+export type MaintenanceStatus = 'ongoing' | 'completed';
+
+export interface MaintenanceRecord {
+  id: string;
+  arenaName: string;
+  reason: string;
+  startDateIso: string;
+  dateLabel: string;
+  workingHours: string;
+  estimatedDays: string;
+  estimatedCost: string;
+  employeeDetails: string;
+  additionalDetails: string;
+  status: MaintenanceStatus;
+}
+
+export interface NewMaintenanceEstimation {
+  arenaName: string;
+  reason: string;
+  startDateIso: string;
+  workingHours: string;
+  estimatedDays: string;
+  estimatedCost: string;
+  employeeDetails: string;
+  additionalDetails: string;
+}

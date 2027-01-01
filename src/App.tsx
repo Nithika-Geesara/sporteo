@@ -12,10 +12,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/venues/*" element={<M3VenuesRoutes />} />
         <Route element={<AppLayout />}>
           <Route path="/access/*" element={<M1AccessRoutes />} />
           <Route path="/coaching/*" element={<M2CoachingRoutes />} />
-          <Route path="/venues/*" element={<M3VenuesRoutes />} />
           <Route path="/discover/*" element={<M4SearchRoutes />} />
           <Route path="/payments/*" element={<M5PaymentsRoutes />} />
         </Route>

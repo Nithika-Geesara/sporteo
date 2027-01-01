@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import {
   buildCalendarSlotKey,
   INITIAL_CALENDAR_BOOKINGS,
+  INITIAL_MAINTENANCE_RECORDS,
   INITIAL_VENUE_DASHBOARD_DATA,
 } from '../data/mock-venue-dashboard';
 import { CALENDAR_TIME_SLOTS } from '../types/venue-dashboard';
@@ -13,9 +14,36 @@ import type {
   CalendarSlotBooking,
   CalendarSlotId,
   CalendarWeek,
+  MaintenanceRecord,
+  NewMaintenanceEstimation,
   VenueItem,
 } from '../types/venue-dashboard';
 import { VenueOperationsContext } from './venue-operations-context';
+
+const MONTH_SHORT_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+function formatMaintenanceDateLabel(isoDate: string): string {
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const year = parts[0];
+  const monthIdx = Number(parts[1]) - 1;
+  const day = parts[2];
+  const monthName = MONTH_SHORT_NAMES[monthIdx] ?? parts[1];
+  return `${day} ${monthName} ${year}`;
+}
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -36,6 +64,9 @@ export function VenueOperationsProvider({ children }: VenueOperationsProviderPro
   const [calendarBookings, setCalendarBookings] = useState<
     Record<string, CalendarSlotBooking>
   >(INITIAL_CALENDAR_BOOKINGS);
+  const [maintenanceRecords, setMaintenanceRecords] = useState<MaintenanceRecord[]>(
+    INITIAL_MAINTENANCE_RECORDS,
+  );
   const [selectedApprovalId, setSelectedApprovalId] = useState<string>('apr-4');
   const [todaysBookings, setTodaysBookings] = useState<number>(
     INITIAL_VENUE_DASHBOARD_DATA.todaysBookingsCount,
@@ -203,12 +234,44 @@ export function VenueOperationsProvider({ children }: VenueOperationsProviderPro
     notify(`Released ${existing.month} Week ${existing.week} ${existing.day} slot`);
   };
 
+  const createMaintenanceEstimation = (input: NewMaintenanceEstimation) => {
+    const created: MaintenanceRecord = {
+      id: `mnt-${Date.now()}`,
+      arenaName: input.arenaName.trim(),
+      reason: input.reason.trim(),
+      startDateIso: input.startDateIso,
+      dateLabel: formatMaintenanceDateLabel(input.startDateIso),
+      workingHours: input.workingHours.trim() || '08:00 AM - 05:00 PM',
+      estimatedDays: input.estimatedDays.trim() || '1 day',
+      estimatedCost: input.estimatedCost.trim() || 'Pending quote',
+      employeeDetails: input.employeeDetails.trim() || 'Assigned team',
+      additionalDetails: input.additionalDetails.trim() || 'No additional notes.',
+      status: 'ongoing',
+    };
+
+    setMaintenanceRecords((prev) => [created, ...prev]);
+    notify(`Maintenance estimation started for "${created.arenaName}"`);
+  };
+
+  const completeMaintenanceWork = (id: string) => {
+    const target = maintenanceRecords.find((item) => item.id === id);
+    if (!target || target.status === 'completed') return;
+
+    setMaintenanceRecords((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, status: 'completed' as const } : item,
+      ),
+    );
+    notify(`Marked "${target.arenaName} — ${target.reason}" as completed`);
+  };
+
   return (
     <VenueOperationsContext.Provider
       value={{
         approvals,
         venues,
         calendarBookings,
+        maintenanceRecords,
         selectedApprovalId,
         todaysBookings,
         toastMessage,
@@ -219,6 +282,8 @@ export function VenueOperationsProvider({ children }: VenueOperationsProviderPro
         createBookingRequest,
         reserveSlotManually,
         releaseSlot,
+        createMaintenanceEstimation,
+        completeMaintenanceWork,
         notify,
       }}
     >

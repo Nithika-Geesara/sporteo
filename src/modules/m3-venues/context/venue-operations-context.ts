@@ -6,6 +6,8 @@ import type {
   CalendarSlotBooking,
   CalendarSlotId,
   CalendarWeek,
+  MaintenanceRecord,
+  NewMaintenanceEstimation,
   VenueItem,
 } from '../types/venue-dashboard';
 
@@ -13,6 +15,7 @@ export interface VenueOperationsContextValue {
   approvals: ApprovalRequest[];
   venues: VenueItem[];
   calendarBookings: Record<string, CalendarSlotBooking>;
+  maintenanceRecords: MaintenanceRecord[];
   selectedApprovalId: string;
   todaysBookings: number;
   toastMessage: string | null;
@@ -37,6 +40,8 @@ export interface VenueOperationsContextValue {
     bookedBy: string;
   }) => void;
   releaseSlot: (slotKey: string) => void;
+  createMaintenanceEstimation: (input: NewMaintenanceEstimation) => void;
+  completeMaintenanceWork: (id: string) => void;
   notify: (message: string) => void;
 }
 
